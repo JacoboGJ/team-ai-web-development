@@ -27,7 +27,7 @@ On macOS/Linux use `"command": "sh tools/statusline.sh"`. If `settings.local.jso
 ## Work in recoverable units
 
 1. Before delegating, record the task's objective, approved decision IDs, file ownership, next deliverable and expected checks in the task record.
-2. Split substantial work into units with a durable result: a finding, a contract, a coherent edit or a finished test batch. Save a checkpoint at each unit boundary.
+2. Split substantial work into units with a durable result: a finding, a contract, a coherent edit or a finished test batch. Save a checkpoint about every 10-15 minutes of active work and always at each unit boundary.
 3. Workers save their deliverables in their assigned files and report a compact checkpoint. Read-only roles return findings for the PM to save. Partial results are reported, not withheld.
 4. Keep the files a new session reads small: STATUS holds one page and only the latest checkpoint; older checkpoints go to `docs/archive/STATUS-YYYY-MM.md`, and `done` or `cancelled` backlog rows to `docs/archive/BACKLOG-done.md`. DECISIONS rows stay short and link to the full record.
 5. Before pausing, exiting or a known usage reset: save the checkpoint, note active workers and running commands, and leave one concrete next action. Never mark unfinished work `done` to get a clean handoff.

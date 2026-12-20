@@ -78,7 +78,7 @@ Have `tech-lead` write the first increment's task plan: tasks with owner role, f
 ### Working-mode questions (ask when relevant, not all at once)
 
 - Concurrency and model: recommend at most two specialists at a time, same model as the PM. Record as an owner directive (U-nnn).
-- Permissions: before the first build task, explain which permission questions will appear and offer the options in HOW_IT_WORKS (answer each one, or allow routine commands for this project). Record the owner's choice as U-nnn. The deny rules stop agents from editing the settings files, so prepare the complete new `settings.json` for the owner to review and give one copy command (docs/QUALITY.md).
+- Permissions: before the first build task, explain which permission questions will appear and offer the options in HOW_IT_WORKS (answer each one, or allow routine commands for this project). Record the owner's choice as U-nnn; never change permission settings without it. The deny rules stop agents from editing the settings files, so prepare the complete new `settings.json` for the owner to review and give one copy command (docs/QUALITY.md).
 - Telegram: offer it if the owner wants to answer from the phone.
 - Context status line: offer it (see CONTINUITY.md) so you can see the context use; the owner creates the personal `.claude/settings.local.json`; record the owner's yes as U-nnn.
 - Remote repository and pushes: never without the owner's decision.
