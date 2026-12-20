@@ -4,7 +4,7 @@
 
 ## Two separate limits
 
-- **Context:** the conversation's working space. According to Anthropic's best-practices article (docs/QUALITY.md), Claude Code now manages it automatically, so there is no need to plan refreshes or compactions. Details can still be lost when it summarises, which is why decisions and evidence live in files.
+- **Context:** the conversation's working space. According to the Claude Code best-practices article cited in [QUALITY.md](QUALITY.md), Claude Code now manages it automatically, so there is no need to plan refreshes or compactions. Details can still be lost when it summarises, which is why decisions and evidence live in files.
 - **Plan usage:** `/usage` shows your plan's usage and reset times. Subagents use the same allowance as the main session.
 
 The PM reports only usage it actually observed (from `/usage`, `/context`, the optional status line file or the owner), with its source and time. Otherwise it writes `unknown`. It never infers a percentage from the number of messages, tokens or agents.

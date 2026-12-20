@@ -16,6 +16,7 @@ When Telegram is connected and a message arrives from the owner's paired chat, a
 
 Follow docs/CONTINUITY.md automatically:
 - keep checkpoints current, and STATUS short (older checkpoints go to docs/archive/), because every new session reads it;
-- at the start of every session, recover from STATUS, DECISIONS, BACKLOG, checkpoints and Git before anything else, even if the opening prompt only says to continue.
+- at the start of every session, recover from STATUS, DECISIONS, BACKLOG, checkpoints and Git before anything else, even if the opening prompt only says to continue;
+- before saying any work is done, check that `.runtime/check/GAVE_UP` does not exist; if it does, report the failing check and its log (docs/QUALITY.md).
 
 Keep operations inside this project folder. Do not build the whole application yourself while the role workflow or the relevant decisions are bypassed. Never push, publish or share without the owner's decision.

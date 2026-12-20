@@ -16,8 +16,8 @@ state=.runtime/check
 max=3
 
 if [ ! -f "$check" ]; then echo "on-stop: no $check yet, nothing to check"; exit 0; fi
-top=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "on-stop: not a git repository, skipped"; exit 0; }
-if [ "$(cd "$top" && pwd -P)" != "$(pwd -P)" ]; then
+prefix=$(git rev-parse --show-prefix 2>/dev/null) || { echo "on-stop: not a git repository, skipped"; exit 0; }
+if [ -n "$prefix" ]; then
   echo "on-stop: the project folder is not the root of its git repository, skipped"; exit 0
 fi
 mkdir -p "$state" 2>/dev/null || { echo "on-stop: cannot create $state, skipped"; exit 0; }
@@ -57,6 +57,7 @@ echo "$fp fail" >"$state/last"
 
 fails=$((fails + 1))
 echo "$fails" >"$state/fails"
+[ "$fails" -eq 1 ] && rm -f "$state/GAVE_UP"   # a new failing chain replaces an older give-up
 if [ "$fails" -gt "$max" ]; then
   echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) check still failing after $max tries; log: $state/last.log" >"$state/GAVE_UP"
   echo "on-stop: gave up after $max tries (see $state/GAVE_UP)"
@@ -68,6 +69,6 @@ fi
   if [ -f "$state/last.log" ]; then echo "Last lines of $state/last.log:"; tail -n 60 "$state/last.log"; fi
   echo
   echo "Fix the cause if the failing files are yours. If they belong to a task another agent is running, do not edit them: tell that task's owner or report it. If a check is wrong or something it needs is unreachable, do not work around it: say what is blocking you."
-  if [ "$fails" -eq "$max" ]; then echo "This is the last automatic retry. If it still fails, report the failure and the log to the owner."; fi
+  if [ "$fails" -eq "$max" ]; then echo "This is the last automatic retry. A further failure will not be shown to you: before saying the work is done, check that .runtime/check/GAVE_UP does not exist, and if it does, report the failure and $state/last.log to the owner."; fi
 } >&2
 exit 2

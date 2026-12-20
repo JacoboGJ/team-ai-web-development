@@ -97,7 +97,7 @@ After the technology decision, a short check script runs by itself at the end of
 
 ## Sessions and usage
 
-According to Anthropic's best-practices article, Claude Code manages the conversation's context by itself, and your plan has a usage allowance. The PM:
+According to the Claude Code best-practices article cited in [QUALITY.md](QUALITY.md), Claude Code manages the conversation's context by itself, and your plan has a usage allowance. The PM:
 - saves checkpoints in the files while it works and keeps STATUS short;
 - recovers everything from the files when a new session starts, so you can close and reopen at any time.
 
@@ -111,10 +111,10 @@ The project records are written in your language; code and technical files in En
 | --- | --- | --- |
 | `AGENTS.md` (+ `CLAUDE.md`) | Rules every agent reads first | Changed only with your authorisation (the PM fills "Project commands" after D-003) |
 | `START_HERE.md` | How to start, and the first-session protocol | Template |
-| `.claude/agents/*.md` | The seven role definitions | Changed only with your authorisation |
+| `.claude/agents/*.md` | The seven role definitions | You (agents are blocked from editing them) |
 | `.claude/settings.json` | Default agent; the end-of-turn check hook; rules that ask before pushes and GitHub changes and block secrets, settings edits and destructive commands | You (agents are blocked from editing it) |
 | `.claude/hooks/` | The end-of-turn check script | You (agents are blocked from editing it) |
-| `.claude/skills/verify/` | How to start the app with test data and try a change | PM, after D-003 |
+| `.claude/skills/verify/` | How to start the app with test data and try a change | tech-lead in the first task after D-003; then locked, you |
 | `REVIEW.md` | What reviewers treat as a serious problem | PM, with your authorisation |
 | `docs/QUALITY.md` | How work is checked | PM, with your authorisation for material changes |
 | `docs/PRINCIPLES.md` | Basic rules for any AI working here | Changed only with your authorisation |
