@@ -48,7 +48,7 @@ Propose two or three ways to start (for example: smallest useful version / broad
 - what stays out for later;
 - how we will know it works (acceptance criteria in plain words).
 
-Recommend one. Write the proposal in `docs/decisions/D-001.md` with [the decision template](docs/templates/DECISION.md), link it from DECISIONS as `proposed`, and mark it `approved` only with the owner's explicit answer.
+Recommend one. Write the proposal in `docs/decisions/D-001.md` with [the decision template](docs/templates/DECISION.md), link it from DECISIONS as `proposed`, and mark it `approved` only with the owner's explicit answer. After approval, add the product's own serious failures (for example, "a user sees another user's data") to the project-specific section of [REVIEW.md](REVIEW.md).
 
 ### Round 3: the design (D-002 design direction)
 
@@ -69,18 +69,18 @@ Ask only what changes the design of the system, with a recommendation for each:
 - monthly budget (it can be zero);
 - whether tooling should run in Docker (keeps the computer clean) or directly on the computer.
 
-Delegate to `tech-lead` a comparison of two coherent stacks with complexity, cost and maintenance. Present the recommendation in plain words. The owner may approve it or say "you decide" for the purely technical parts. Record **D-003** in `docs/decisions/D-003.md`, then fill the "Project commands" section of AGENTS.md (D-003 authorises that section only).
+Delegate to `tech-lead` a comparison of two coherent stacks with complexity, cost and maintenance. Present the recommendation in plain words. The owner may approve it or say "you decide" for the purely technical parts. Record **D-003** in `docs/decisions/D-003.md`, then fill the "Project commands" section of AGENTS.md. D-003 authorises only that section, `scripts/check.sh` (spec in [QUALITY.md](docs/QUALITY.md)) and the commands in `.claude/skills/verify/SKILL.md`; the first plan's first task writes them.
 
 ### Round 5: the first plan (D-004)
 
-Have `tech-lead` write the first increment's task plan: tasks with owner role, files, dependencies, acceptance criteria, checks and reviewer; contracts before parallel frontend/backend work; QA and a light audit at the end. Present a short summary and ask for approval. Record **D-004** in `docs/decisions/D-004.md`.
+Have `tech-lead` write the first increment's task plan: tasks with owner role, files, dependencies, acceptance criteria, checks and reviewer; contracts before parallel frontend/backend work; acceptance tests written first by QA, then locked (QUALITY.md); QA and a light audit at the end. Present a short summary and ask for approval. Record **D-004** in `docs/decisions/D-004.md`.
 
 ### Working-mode questions (ask when relevant, not all at once)
 
 - Concurrency and model: recommend at most two specialists at a time, same model as the PM. Record as an owner directive (U-nnn).
-- Permissions: before the first build task, explain which permission questions will appear and offer the options in HOW_IT_WORKS (answer each one, or allow routine commands for this project). Record the owner's choice as U-nnn; never change permission settings without it.
+- Permissions: before the first build task, explain which permission questions will appear and offer the options in HOW_IT_WORKS (answer each one, or allow routine commands for this project). Record the owner's choice as U-nnn. Agents cannot edit the settings files, so give the owner the exact lines to paste.
 - Telegram: offer it if the owner wants to answer from the phone.
-- Context status line: offer to enable it (see CONTINUITY.md) so you can see the context use; it goes in the personal `.claude/settings.local.json`, never in the shared settings; record the owner's yes as U-nnn.
+- Context status line: offer it (see CONTINUITY.md) so you can see the context use; the owner creates the personal `.claude/settings.local.json`; record the owner's yes as U-nnn.
 - Remote repository and pushes: never without the owner's decision.
 
 ### After approval

@@ -1,14 +1,19 @@
 {
   "agent": "project-manager",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/on-stop.sh\"",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  },
   "permissions": {
-    "allow": [
-      "Bash(git status*)",
-      "Bash(git diff*)",
-      "Bash(git log*)",
-      "PowerShell(git status*)",
-      "PowerShell(git diff*)",
-      "PowerShell(git log*)"
-    ],
     "ask": [
       "Bash(git push*)",
       "Bash(gh repo create*)",
@@ -26,6 +31,12 @@
       "PowerShell(git remote*)"
     ],
     "deny": [
+      "Read(/.env)",
+      "Read(/.env.*)",
+      "Read(~/.ssh/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
+      "Edit(/.claude/hooks/**)",
       "Bash(git push --force*)",
       "Bash(git push -f*)",
       "Bash(git push * --force*)",

@@ -1,0 +1,19 @@
+# Example GitHub Actions workflow. Disabled: GitHub only runs files in .github/workflows/.
+# To enable it after the owner's decision: copy it to .github/workflows/check.yml.
+# It runs the same scripts/check.sh as the Stop hook on every pull request and push to main.
+# Never add deploy secrets here, and never put the job behind a condition (a skipped job counts as passed).
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      # Add the toolchain setup chosen in D-003 here (for example actions/setup-node).
+      - run: bash scripts/check.sh

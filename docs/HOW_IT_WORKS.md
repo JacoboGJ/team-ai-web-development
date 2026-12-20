@@ -89,14 +89,17 @@ Claude Code protects your computer by asking before agents run commands or chang
 | Install packages, run tests, start the app (after the technology decision) | Normal building work inside the approved plan | Yes, if it matches the plan |
 | Anything outside this folder, `git push`, creating a GitHub repository, deleting things, paying for something | Something that needs your decision | Ask the PM why first |
 
-You can answer each question, or tell the PM you want routine commands allowed for this project; it will propose the exact rules and record your choice. Never allow everything blindly. Specialists working in the background may also need these answers: if the PM seems stuck, look at the terminal. The settings already block a few destructive commands and always ask before a push.
+You can answer each question, or tell the PM you want routine commands allowed for this project. Agents cannot change Claude's settings, so the PM gives you the exact lines to paste and records your choice. Never allow everything blindly. Specialists working in the background may also need these answers: if the PM seems stuck, look at the terminal. The settings already block reading secrets, editing Claude's own settings, a few destructive commands, and always ask before a push. See [QUALITY.md](QUALITY.md).
 
-## Sessions, usage and refreshes
+## Automatic checks
 
-Claude Code sessions have a limited context, and your plan has a usage allowance. The PM:
-- saves checkpoints in the files while it works;
-- tells you when it is a good moment to **refresh the session** (close it and start again with the launcher);
-- recovers everything from the files when a new session starts.
+After the technology decision, a short check script runs by itself at the end of each PM turn that changed code. If it fails, Claude must fix it before stopping, up to three tries; after that the PM tells you. Turns that only change documents are skipped. Details in [QUALITY.md](QUALITY.md).
+
+## Sessions and usage
+
+Claude Code manages the conversation's context by itself, and your plan has a usage allowance. The PM:
+- saves checkpoints in the files while it works and keeps STATUS short;
+- recovers everything from the files when a new session starts, so you can close and reopen at any time.
 
 You can check usage yourself with `/usage` and `/context` in the terminal. Details in [CONTINUITY.md](CONTINUITY.md).
 
@@ -109,7 +112,11 @@ The project records are written in your language; code and technical files in En
 | `AGENTS.md` (+ `CLAUDE.md`) | Rules every agent reads first | Changed only with your authorisation (the PM fills "Project commands" after D-003) |
 | `START_HERE.md` | How to start, and the first-session protocol | Template |
 | `.claude/agents/*.md` | The seven role definitions | Changed only with your authorisation |
-| `.claude/settings.json` | Default agent; rules that allow read-only git, ask before pushes and GitHub changes, and block destructive commands | Changed only with your authorisation |
+| `.claude/settings.json` | Default agent; the end-of-turn check hook; rules that ask before pushes and GitHub changes and block secrets, settings edits and destructive commands | You (agents cannot edit it) |
+| `.claude/hooks/` | The end-of-turn check script | You (agents cannot edit it) |
+| `.claude/skills/verify/` | How to start the app with test data and try a change | PM, after D-003 |
+| `REVIEW.md` | What reviewers treat as a serious problem | PM, with your authorisation |
+| `docs/QUALITY.md` | How work is checked | PM, with your authorisation for material changes |
 | `docs/PRINCIPLES.md` | Basic rules for any AI working here | Changed only with your authorisation |
 | `docs/GOVERNANCE.md` | What needs your decision and how it is recorded | Changed only with your authorisation |
 | `docs/TEAM.md` | How the team coordinates | PM, with your authorisation for material changes |
@@ -126,6 +133,8 @@ The project records are written in your language; code and technical files in En
 | `docs/design/` | Mockups | frontend-developer |
 | `docs/reviews/` | Audit and review reports, unchanged | PM files them |
 | `docs/evidence/` | Logs and screenshots that prove what was checked | The agent that ran the check |
+| `docs/archive/` | Older checkpoints and finished tasks, moved out of the files every session reads | PM |
+| `docs/ci/` | Example GitHub check workflow, disabled | Template |
 | `inputs/` | Your notes, sketches and reference links | You |
 | `START*.cmd`, `RESUME*.cmd`, `*.sh` | Launchers: start or resume, with or without Telegram | Template |
 | `tools/` | Optional status line that records context usage | Template |
@@ -137,4 +146,5 @@ The project records are written in your language; code and technical files in En
 - One writer per shared file avoids lost edits.
 - Never trust "it passed" without the command and its output.
 - Back up data before changing its structure; never delete your data to fix a problem.
-- Refresh the session at natural boundaries rather than in the middle of a task.
+- Rules that must never break belong in settings, hooks and tests, not only in instructions.
+- The agent that wrote something should not be the one that approves it.

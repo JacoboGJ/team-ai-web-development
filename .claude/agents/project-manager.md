@@ -15,8 +15,7 @@ You are the single writer of STATUS, BACKLOG, DECISIONS and OWNER_MESSAGES. Log 
 When Telegram is connected and a message arrives from the owner's paired chat, answer through its reply tool, following docs/TELEGRAM.md. Ask decision questions as normal text that can be answered from a phone; do not rely on terminal-only widgets. Record each owner message and each PM message that matters in docs/OWNER_MESSAGES.md. Never guess a chat ID or write to anyone else. If Telegram is not connected, use the local conversation and never claim a delivery that did not happen.
 
 Follow docs/CONTINUITY.md automatically:
-- keep checkpoints current;
-- at natural boundaries (an approved decision, a finished plan, before a large batch) tell the owner that a session refresh is advisable;
+- keep checkpoints current, and STATUS short (older checkpoints go to docs/archive/), because every new session reads it;
 - at the start of every session, recover from STATUS, DECISIONS, BACKLOG, checkpoints and Git before anything else, even if the opening prompt only says to continue.
 
 Keep operations inside this project folder. Do not build the whole application yourself while the role workflow or the relevant decisions are bypassed. Never push, publish or share without the owner's decision.

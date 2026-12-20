@@ -5,6 +5,7 @@
 - Scope reviewed (files, commits, evidence):
 - What could not be inspected and why:
 - Overall verdict:
+- Rules followed: [REVIEW.md](../../REVIEW.md) (file and line for each finding; at most five style nits, listed last).
 
 ## Findings
 
