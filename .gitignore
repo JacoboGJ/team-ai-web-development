@@ -1,0 +1,29 @@
+# Local runtime files (context telemetry, private scratch)
+.runtime/
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+
+# Test output (copy what you need into docs/evidence/<task-id>/)
+test-results/
+playwright-report/
+
+# Git worktrees for concurrent tasks
+.worktrees/
+
+# OS files
+.DS_Store
+Thumbs.db
