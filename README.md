@@ -84,8 +84,11 @@ RESUME.cmd / resume.sh         Continue the last conversation (terminal)
 START-TELEGRAM.cmd / .sh       Start or continue, with Telegram
 RESUME-TELEGRAM.cmd / .sh      Continue the last conversation, with Telegram
 .claude/agents/                The seven role definitions
-.claude/settings.json          Default agent and safety rules
+.claude/settings.json          Default agent, safety rules and the check hook
+.claude/hooks/, .claude/skills/  End-of-turn check; "verify" skill
+REVIEW.md                      What reviewers treat as serious
 docs/HOW_IT_WORKS.md           The way of working, explained
+docs/QUALITY.md                How work is checked
 docs/STATUS.md                 Where the project is now
 docs/DECISIONS.md              Every owner decision, with the owner's words
 docs/BACKLOG.md                Tasks and their state
@@ -98,8 +101,9 @@ inputs/                        Your reference material (notes, screenshots, link
 ## Good to know
 
 - **Language rule:** everything technical (code, agent definitions, contracts) is in English; everything organisational (your conversation with the PM, decision questions, summaries and the project records) is in the language you choose.
-- **Usage:** a team of agents uses more of your plan than a single chat. The PM works in small units, keeps at most two specialists running at a time by default, and suggests a session refresh at natural boundaries. See [docs/CONTINUITY.md](docs/CONTINUITY.md).
-- **Safety:** the default settings block a few destructive commands (deleting Docker volumes, force-pushing) and make Claude Code ask you before any push or GitHub repository change. The rest of the "nothing without your decision" rule is enforced by the agents' instructions and the audit, not by software.
+- **Usage:** a team of agents uses more of your plan than a single chat. The PM works in small units, keeps at most two specialists running at a time by default, and keeps the files a new session reads short. See [docs/CONTINUITY.md](docs/CONTINUITY.md).
+- **Safety:** the default settings stop Claude's file tools from reading `.env` files and `~/.ssh` and from editing Claude's own settings, hooks and agent definitions, block a few destructive commands (deleting Docker volumes, force-pushing) and make Claude Code ask you before any push or GitHub repository change. These rules match command text, so they are a safety net, not a guarantee. The rest of the "nothing without your decision" rule is enforced by the agents' instructions and the audit, not by software. See [docs/QUALITY.md](docs/QUALITY.md).
+- **Checks:** after the technology decision, a fast check runs by itself whenever the PM finishes a turn that changed code, and Claude must deal with a failure before stopping (up to 3 tries in a row). The check runs without asking, so it is locked once written. See [docs/QUALITY.md](docs/QUALITY.md).
 - **Privacy:** the project records keep your conversation with the PM word for word. Keep your project repository private, or review the records before making it public.
 - **Not official:** this is a community template. It is not affiliated with or endorsed by Anthropic or Telegram. Claude Code channels are a research preview and may change.
 
