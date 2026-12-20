@@ -1,5 +1,7 @@
 # Team AI · Web Development: agent entry point
 
+> Status: AUTHORITATIVE.
+
 This folder builds one web application with an AI team. The human owner is the Product Owner; the main Claude Code session is the Project Manager (PM); the specialists are in `.claude/agents/`. Change this file only with the owner's authorisation, recorded in docs/DECISIONS.md.
 
 ## Read first
@@ -38,7 +40,7 @@ This folder builds one web application with an AI team. The human owner is the P
 
 ## Safety
 
-The settings block reading secrets, editing Claude's own settings and hooks, deleting Docker volumes and force-pushing, and ask before any push (docs/QUALITY.md). If something is blocked, tell the owner instead of finding another way. Never store credentials in the repository or messages. Back up the owner's data before a migration, because it may not exist anywhere else.
+The settings stop Claude's file tools from reading secrets and from editing Claude's own settings, hooks and agent definitions, block deleting Docker volumes and force-pushing, and ask before any push. They are a safety net, not a guarantee (docs/QUALITY.md). If something is blocked, tell the owner instead of finding another way. Keep operations inside this project folder, because the owner approved work here and nowhere else. Never store credentials in the repository or messages. Back up the owner's data before a migration, because it may not exist anywhere else.
 
 ## Session continuity
 
@@ -49,6 +51,6 @@ On every new or resumed session the PM recovers from the files before anything e
 Filled in by the PM after the technology decision (D-003); that approval covers this section, `scripts/check.sh` and the `verify` skill commands.
 
 - Run the app: _not decided_
-- Full check: `bash scripts/check.sh` (written after D-003)
+- Full check: `bash scripts/check.sh` (written in the first task of the first plan, then locked; docs/QUALITY.md)
 - Acceptance and end-to-end tests: _not decided_
 - Tooling location (host or Docker): _not decided_

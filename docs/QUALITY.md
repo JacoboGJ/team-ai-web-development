@@ -1,38 +1,51 @@
 # How work is checked
 
-> Status: LIVING DOCUMENT. Based on Anthropic's article "Rethinking Claude Code best practices" (December 2026). Instructions can be forgotten; checks that run by themselves cannot. So the important rules here are enforced by settings, a hook and tests, not only by text.
+> Status: LIVING DOCUMENT. Based on ["Rethinking Claude Code best practices"](https://claude.dev/blog/rethinking-claude-code-best-practices/) (Lydia Hallie, Anthropic, December 2026). Its idea: instructions can be forgotten, so the important rules should also live in settings, hooks and tests. Statements marked "according to the article" were not checked against your Claude Code version.
 
 ## Layers
 
 | Layer | What it does | Where |
 | --- | --- | --- |
-| Deny rules | Block reading `.env` files and `~/.ssh`, editing Claude's settings and hooks, deleting Docker volumes and force-pushing | `.claude/settings.json` |
-| Stop hook | At the end of each PM turn in which code changed, runs `scripts/check.sh`. If it fails, Claude must fix it before stopping (3 tries at most) | `.claude/hooks/on-stop.sh` |
-| `scripts/check.sh` | The full fast check: typecheck, lint, unit tests | Written after D-003 |
+| Deny rules | Stop Claude's file tools from reading `.env` files and `~/.ssh`, and from editing Claude's settings, hooks and agent definitions. Also block deleting Docker volumes and force-pushing | `.claude/settings.json` |
+| Stop hook | At the end of a PM turn in which code changed, runs `scripts/check.sh`. If it fails, Claude must deal with it before stopping, up to 3 tries in a row | `.claude/hooks/on-stop.sh` |
+| `scripts/check.sh` | The full fast check: typecheck, lint, unit tests | Written in the first plan's first task |
 | Acceptance tests | User-level tests for "done", written before the code and then locked | `tests/acceptance/` (after D-003) |
 | `verify` skill | Start the app with test data and try the change like a user | `.claude/skills/verify/SKILL.md` |
 | Independent review | QA and the auditor check work they did not write, using `REVIEW.md` | `docs/reviews/` |
 | Owner acceptance | You see the real result and decide | DECISIONS |
 
-## `scripts/check.sh` (after D-003)
+## What these protections do not do
 
-The PM has the tech-lead write it as part of D-003's first task:
+- Deny rules apply to Claude's own file tools and to commands that match their text. A shell command written differently (for example `cat .env`) is not matched; it still goes through the normal permission question. They are a safety net, not a guarantee.
+- According to the article, Claude Code's sandbox (which limits files and network at the operating-system level) is not available on native Windows.
+- The hook runs `scripts/check.sh` without asking, outside any sandbox, and `check.sh` is project code. Whoever can edit it controls what runs at the end of each turn. That is why it is locked after it is written (below). Treat the hook as a convenience check, not a security boundary.
+- The hook sees only the main project folder, and only when it is the root of its own git repository. It does not see work in `.worktrees/` or inside a nested git repository; those tasks run the check themselves before handing off.
+
+## `scripts/check.sh`
+
+D-003 (the technology decision) authorises it; the tech-lead writes it in the first task of the first plan (D-004):
 - it works from a fresh clone, installs dependencies only when needed, and runs every fast check;
 - it lists each failure and exits non-zero on any failure;
-- it takes under about two minutes, because it runs at the end of every turn that changed code. Slow checks (end-to-end, browser) stay in the task's definition of done;
+- it takes under about two minutes, because it runs at the end of every turn that changed code. Slow checks (end-to-end, browser) stay in the task's definition of done. The hook gives up on a run after 300 seconds;
 - the "Full check" line in AGENTS.md points to it.
 
-The hook skips turns that changed only `docs/`, `inputs/` or `*.md`, and code that already passed. It sees only the main folder; tasks in `.worktrees/` still run the check themselves before handing off. Hooks run on your computer, outside any sandbox, so `check.sh` must only run the project's own tests.
+## How the hook behaves
 
-## Locking acceptance tests
+- No `scripts/check.sh` yet, or only `docs/`, `inputs/` or `*.md` changed, or the code already passed: it does nothing.
+- The check fails: Claude gets the last 60 log lines and continues. If the failing files belong to a task another agent is running, the PM tells that agent or reports it; it does not edit them itself.
+- Three failures in a row in the same turn: the hook stops insisting and writes `.runtime/check/GAVE_UP`. The PM reports the failure and the log to you, and checks for that file when a session resumes.
+- The same failing code in a later turn (for example, when you just reply to a question) is not checked again until the code changes.
+- A run that did not finish (timeout) counts as a failure once, with a note.
+- Anything the check prints reaches Claude's context, so the check must never print secrets.
 
-1. The QA evaluator writes the acceptance tests first; they fail until the feature exists.
-2. The PM shows the owner what they test, and commits them.
-3. The owner adds `"Edit(/tests/acceptance/**)"` to the deny list in `.claude/settings.json` (agents cannot edit that file). Changing an acceptance test afterwards is a decision the owner makes.
+## Locking what agents should not change
 
-## Settings changes
+Some files must change only with your decision. After they are written and committed, you add a few deny rules. The PM prepares a complete `settings.json` with the change for you to review, plus one copy command, so you never edit JSON by hand:
 
-Agents cannot edit `.claude/settings.json`, `.claude/settings.local.json` or the hooks. When a change is needed (a permission rule, the status line, the acceptance lock), the PM explains it, gives the exact lines, and the owner pastes them. That keeps a confused agent from loosening its own limits.
+1. After the first task writes `scripts/check.sh` and the `verify` commands: `Edit(/scripts/check.sh)` and `Edit(/.claude/skills/**)`.
+2. After you see and approve the acceptance tests: `Edit(/tests/acceptance/**)`.
+
+Changing a locked file later is a decision you make: you remove the rule (again with a file the PM prepares), the change is made, and you lock it again. The deny rules stop Claude's file tools from editing the settings file, so agents do not loosen their own limits that way; a shell command that tried would still need your permission.
 
 ## Review effort by risk
 
@@ -40,9 +53,16 @@ Agents cannot edit `.claude/settings.json`, `.claude/settings.local.json` or the
 - Normal product change: QA, plus the owner's acceptance for anything visible.
 - Data, security, money or migrations: QA and the auditor, then the owner's acceptance.
 
+## Your smoke test (once, before relying on it)
+
+The deny rules and the hook were tested only outside a live Claude Code session. In a throwaway copy of a project that has a `scripts/check.sh`:
+1. Ask Claude to read a test `.env` file and to edit `.claude/settings.json`: both should be refused.
+2. Make `scripts/check.sh` fail (for example `exit 1`) and change a code file: at the end of the turn Claude should see the failure and continue, and stop insisting after 3 tries.
+3. Type `/hooks` to see that the `Stop` hook is loaded.
+On Windows, this also shows whether Claude Code finds the Git `bash` that runs the hook.
+
 ## Optional, decided by the owner
 
 - **CI on GitHub:** an example workflow is in [ci/check.yml.example](ci/check.yml.example). For a private repository, check GitHub's current prices for Actions minutes and branch protection first. This is a cost decision.
-- **Sandbox:** Claude Code's sandbox limits files and network at the operating-system level on macOS, Linux and WSL2. According to the article it is not available on native Windows.
 - **Cloud sessions and Projects:** these run tasks on Anthropic's machines from a copy of the repository. According to the article, a Project thread does not read `.claude/settings.json`, so the deny rules and the hook above do not apply there. Ask the PM for a proposal before using them, especially with private data.
 - **Prompt audit:** `/doctor prompt-audit`, if your Claude Code version has it, checks these instructions against the current model and changes nothing without your approval. Run it after a model change.

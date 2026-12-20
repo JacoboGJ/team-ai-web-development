@@ -38,7 +38,7 @@ Agree API and data contracts before parallel frontend and backend tasks. Split f
 ## Review and integration
 
 1. The worker delivers changed files and evidence, including partial or failed work.
-2. QA checks the acceptance criteria and relevant adverse cases, and tries user-visible changes with the `verify` skill; developers remain responsible for their own unit tests. Nobody reviews or approves their own work.
+2. QA checks the acceptance criteria and relevant adverse cases, and tries user-visible changes by following `.claude/skills/verify/SKILL.md`; developers remain responsible for their own unit tests. Nobody reviews or approves their own work.
 3. The auditor reviews important deliverables and any anomaly, following [REVIEW.md](../REVIEW.md); review effort follows the risk tiers in [QUALITY.md](QUALITY.md). The PM files the report unchanged in `docs/reviews/`.
 4. The tech lead integrates; the PM re-runs the full check on the integrated result, updates the records and presents the increment to the owner.
 5. Before any push, the PM scans the commits to be pushed for secrets and private data and reports the result; the push itself needs the owner's decision.

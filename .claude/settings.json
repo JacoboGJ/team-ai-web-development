@@ -33,10 +33,13 @@
     "deny": [
       "Read(/.env)",
       "Read(/.env.*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
       "Read(~/.ssh/**)",
       "Edit(/.claude/settings.json)",
       "Edit(/.claude/settings.local.json)",
       "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/agents/**)",
       "Bash(git push --force*)",
       "Bash(git push -f*)",
       "Bash(git push * --force*)",
