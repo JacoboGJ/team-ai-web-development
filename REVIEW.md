@@ -16,4 +16,4 @@ Read by every reviewer: the qa-evaluator, the auditor and `/code-review`. A revi
 ## How to report
 - Give file and line, what goes wrong, and how a user would notice.
 - Skip lockfiles, generated files and anything the full check already covers.
-- At most five style or wording nits per review. Put them last.
+- Put style and wording nits last, and include only the ones worth fixing.

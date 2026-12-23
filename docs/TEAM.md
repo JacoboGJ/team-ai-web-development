@@ -27,19 +27,21 @@ The main Claude Code session is the PM. Roles are defined in `.claude/agents/`. 
 
 Agree API and data contracts before parallel frontend and backend tasks. Split file ownership so no two agents edit the same file at once. After the first commit, use one Git worktree and branch per concurrent code task (under `.worktrees/`); the tech lead integrates them with `--no-ff` merges into an integration branch, and the PM merges to `main` after the checks. Never run a check in a worktree another agent is writing to.
 
-## Design-first loop for visible changes
+## Design-first loop for new pages and layout or navigation changes
+
+Wording or layout fixes the owner already asked for skip this loop.
 
 1. The PM discusses the goal with the owner; the product-analyst says what must be shown and what is honest to show.
 2. The frontend-developer makes static mockups (desktop and phone) under `docs/design/<page>/`: self-contained HTML before the technology decision, PNG screenshots when a renderer is available. Proposal only: no application code.
 3. The PM looks at the mockups and shows them to the owner with a recommendation (file path in the terminal; PNG or HTML document in Telegram), then iterates until the owner chooses.
 4. The tech-lead writes the implementation plan; the owner approves it in DECISIONS.
-5. Implementation, QA and audit follow the normal lifecycle. Before release, the owner sees before/after screenshots of the real pages.
+5. Implementation, QA and any audit follow the normal lifecycle. Before release, the owner sees before/after screenshots of the real pages.
 
 ## Review and integration
 
 1. The worker delivers changed files and evidence, including partial or failed work.
 2. QA checks the acceptance criteria and relevant adverse cases, and tries user-visible changes by following `.claude/skills/verify/SKILL.md`; developers remain responsible for their own unit tests. Nobody reviews or approves their own work.
-3. The auditor reviews important deliverables and any anomaly, following [REVIEW.md](../REVIEW.md); review effort follows the risk tiers in [QUALITY.md](QUALITY.md). The PM files the report unchanged in `docs/reviews/`.
+3. The auditor reviews work that touches data, security, money or migrations, and any anomaly (the risk tiers in [QUALITY.md](QUALITY.md)), following [REVIEW.md](../REVIEW.md). The PM files the report unchanged in `docs/reviews/`.
 4. The tech lead integrates; the PM re-runs the full check on the integrated result, updates the records and presents the increment to the owner.
 5. Before any push, the PM scans the commits to be pushed for secrets and private data and reports the result; the push itself needs the owner's decision.
 

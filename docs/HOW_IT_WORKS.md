@@ -32,8 +32,9 @@ flowchart TD
   D -->|yes, recorded with your words| E[Task plan]
   E --> F[Specialists build in small tasks]
   F --> G[QA tests independently]
-  G --> H[Auditor reviews]
-  H --> I[PM shows you the real result]
+  G -->|normal change| I[PM shows you the real result]
+  G -->|data, security, money, migrations or any anomaly| H[Auditor reviews]
+  H --> I
   I -->|you accept| J[Done, next increment]
   I -->|changes| E
 ```
@@ -64,10 +65,10 @@ A **proposal is never an approval**. Your answer is recorded with your own words
 
 ## How a feature is built
 
-1. **Design first.** For anything you will see, the frontend developer makes static mockups (simple pages you open in your browser, or screenshots). You choose before code is written.
+1. **Design first.** For a new page, or a change to layout or navigation, the frontend developer makes static mockups (simple pages you open in your browser, or screenshots). You choose before code is written. Small wording or layout fixes you already asked for go straight in.
 2. **Contract first.** The tech lead fixes how the frontend and backend talk before they work in parallel.
 3. **Small tasks.** Each task has one owner, a list of files it may change, acceptance criteria and checks.
-4. **Independent checks.** QA tests against the acceptance criteria. The auditor reviews the work and the records, read-only.
+4. **Independent checks.** QA tests against the acceptance criteria. When the work touches data, security, money or migrations, or something looks wrong, the auditor also reviews the work and the records, read-only.
 5. **Honest report.** You get the real screenshots or the running app, the checks that actually ran, and any finding unchanged.
 6. **Your acceptance.** Passing tests is not the same as your acceptance. You decide whether it is what you wanted.
 

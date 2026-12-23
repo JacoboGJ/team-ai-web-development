@@ -32,8 +32,8 @@ D-003 (the technology decision) authorises it; the tech-lead writes it in the fi
 ## How the hook behaves
 
 - No `scripts/check.sh` yet, or only `docs/`, `inputs/` or `*.md` changed, or the code already passed: it does nothing.
-- The check fails: Claude gets the last 60 log lines and continues. If the failing files belong to a task another agent is running, the PM tells that agent or reports it; it does not edit them itself.
-- Three failures in a row in the same turn: the hook stops insisting and writes `.runtime/check/GAVE_UP`. That last failure is not shown to Claude, so the PM checks for that file before saying any work is done and when a session resumes, and then reports the failure and the log to you.
+- The check fails: Claude gets the last 60 log lines and continues. The PM does not fix application code itself: it passes the failure to the specialist who owns the files, or reports it to you.
+- A fourth failure in a row in the same turn, after Claude's three tries: the hook stops insisting and writes `.runtime/check/GAVE_UP`. That last failure is not shown to Claude, so the PM checks for that file before saying any work is done and when a session resumes, and then reports the failure and the log to you.
 - The same failing code in a later turn (for example, when you just reply to a question) is not checked again until the code changes.
 - A run that did not finish (timeout) counts as a failure once, with a note.
 - Anything the check prints reaches Claude's context, so the check must never print secrets.
@@ -51,7 +51,7 @@ Changing a locked file later is a decision you make: you remove the rule (again 
 
 - Text or documentation only: the checks pass and the PM reviews it.
 - Normal product change: QA, plus the owner's acceptance for anything visible.
-- Data, security, money or migrations: QA and the auditor, then the owner's acceptance.
+- Data, security, money or migrations, or any anomaly: QA and the auditor, then the owner's acceptance.
 
 ## Your smoke test (once, before relying on it)
 

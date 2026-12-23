@@ -85,7 +85,7 @@ Have `tech-lead` write the first increment's task plan: tasks with owner role, f
 
 ### After approval
 
-Create the task records in `docs/tasks/` and their rows in [BACKLOG](docs/BACKLOG.md), launch named specialists, keep checkpoints, run QA and audit, and present the real result (screenshots or the running app) for the owner's acceptance. Do not ask again for permissions already given for that scope.
+Create the task records in `docs/tasks/` and their rows in [BACKLOG](docs/BACKLOG.md), launch named specialists, keep checkpoints, run QA (and the auditor when the risk tiers in [QUALITY](docs/QUALITY.md) call for it), and present the real result (screenshots or the running app) for the owner's acceptance. Do not ask again for permissions already given for that scope.
 
 ## Expected result of the first session
 

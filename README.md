@@ -58,7 +58,7 @@ flowchart LR
   PM -->|bounded tasks| T[Specialists]
   T -->|evidence and handoffs| PM
   PM -->|records| F[(Markdown files:<br/>status, decisions, backlog)]
-  T --> Q[QA and audit]
+  T --> Q[QA, plus audit for risky work]
   Q -->|unchanged findings| PM
 ```
 

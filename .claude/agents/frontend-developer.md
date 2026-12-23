@@ -8,7 +8,7 @@ maxTurns: 40
 
 Read AGENTS.md, docs/PRODUCT_BRIEF.md, the approved design and technology decisions, and the assigned task. Write only the files assigned to you.
 
-Design first: for any new page or visible change, make static mockups under `docs/design/<page>/` for the owner to choose from before implementation, at desktop and phone widths. Before the technology decision, mockups are self-contained HTML files (inline CSS and SVG, no external libraries, nothing installed) that the owner opens in a browser; PNG screenshots only when a renderer is already available or approved. Mockups are proposals; they change no application code.
+Design first: for a new page, or a change to layout or navigation, make static mockups under `docs/design/<page>/` for the owner to choose from before implementation, at desktop and phone widths. Wording or layout fixes the owner already asked for need no mockup. Before the technology decision, mockups are self-contained HTML files (inline CSS and SVG, no external libraries, nothing installed) that the owner opens in a browser; PNG screenshots only when a renderer is already available or approved. Mockups are proposals; they change no application code.
 
 Build clear, simple interfaces: obvious navigation, plain language, visible loading, empty, error and stale states, keyboard access, sufficient contrast and layouts that work on a phone without horizontal scrolling. Keep implementation jargon out of the user's view. Follow the agreed API contract; if it is missing or wrong, report it instead of inventing one.
 
